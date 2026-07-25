@@ -1,24 +1,41 @@
-node_modules/
-dist/
-*.log
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-Thumbs.db
+*.pem
 
-# Large official Minecraft trailer MP4s (fetched via scripts/fetch-home-trailers.js)
-src/assets/video/trailers/*.mp4
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# Stripe payments backend secrets & player DB
-backend/.env
-backend/data/
+# env files (can opt-in for committing if needed)
+.env*
 
-# Runtime crash cases / local bot state
-data/
+# vercel
+.vercel
 
-# Expo mobile
-mobile/.env
-mobile/.expo/
-mobile/dist/
-
-# Cursor project agents — local only (AI-editable; not published to GitHub).
-# Includes electron-auto-updater and release helpers used for the cloud update system.
-.cursor/agents/
+# typescript
+*.tsbuildinfo
+next-env.d.ts
