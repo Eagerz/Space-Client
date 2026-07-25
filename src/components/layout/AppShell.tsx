@@ -45,7 +45,7 @@ export function AppShell({
                 Loading your local ledger…
               </div>
             ) : (
-              <div className="animate-fade-in">{children}</div>
+              children
             )}
           </main>
         </div>
