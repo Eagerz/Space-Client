@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root,
+html.light {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --surface-2: #eef3f0;
+  --surface-3: #e2ebe6;
+  --border: #c9d6cf;
+  --text: #102018;
+  --text-muted: #3f5549;
+  --text-dim: #6b8174;
+  --accent: #0f8f6f;
+  --accent-2: #1f6f8a;
+  --accent-fg: #04150f;
+  --accent-soft: rgba(15, 143, 111, 0.12);
+  --warning: #c47a12;
+  --warning-soft: rgba(196, 122, 18, 0.14);
+  --danger: #c23b3b;
+  --danger-soft: rgba(194, 59, 59, 0.12);
+}
+
+html.dark {
+  --bg: #07120e;
+  --surface: #0e1c16;
+  --surface-2: #13251d;
+  --surface-3: #1a3227;
+  --border: #24382e;
+  --text: #e8f3ec;
+  --text-muted: #a7c0b3;
+  --text-dim: #6f8b7d;
+  --accent: #2dd4a8;
+  --accent-2: #38bdf8;
+  --accent-fg: #042018;
+  --accent-soft: rgba(45, 212, 168, 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.45s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+}
+
+html.light input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+/* Recharts legend text */
+.recharts-legend-item-text {
+  color: var(--text-muted) !important;
+}
